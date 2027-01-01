@@ -4,6 +4,8 @@ Upload a photo of a garment and get the first draft of a tech pack: the document
 
 The draft has a front and back drawing, a size chart, a materials list, the artwork, sewing notes, labels and packing, and a landed cost estimate. Every line can be changed. The result downloads as a spreadsheet or a PDF.
 
+**Live:** https://techpack-from-photo.vercel.app. The photo reader there is switched off until the hosting account's AI credit is set up. Everything else works: start from a garment type, or open the finished example.
+
 ![The start page: add a photo of the garment](docs/start.png)
 
 ## What you get
@@ -53,7 +55,7 @@ The photo reader needs one of these in `.env.local`:
 - **No AI at all:** `TECHPACK_MOCK=1`. Every photo gets the example answer. Good for working on the pages.
 - **Anthropic, signed in on your machine:** run `ant auth login`, then set `TECHPACK_AI=anthropic`.
 - **Anthropic, with a key:** set `ANTHROPIC_API_KEY`.
-- **Vercel AI Gateway:** set `AI_GATEWAY_API_KEY`. On Vercel itself nothing is needed: the app signs in with the deployment's own identity.
+- **Vercel AI Gateway:** set `AI_GATEWAY_API_KEY`. On Vercel itself nothing is needed: the app signs in with the deployment's own identity. Vercel's free monthly AI credit works only once the account has a card on file. Until then the gateway refuses the request and the page says the photo reader is not switched on; set `TECHPACK_AI=off` to take the upload box away meanwhile.
 
 ```bash
 ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart

@@ -75,7 +75,7 @@ export function Start({ ai, reading, error, onFile, onCancel, onExample, onBlank
                 <img src={reading} alt="The photo you added" />
                 <div>
                   <h2><span className="dots">Reading your photo</span></h2>
-                  <p className="dim">This usually takes 10 to 40 seconds.</p>
+                  <p className="dim">This can take a minute or so.</p>
                 </div>
                 <button type="button" className="btn ghost slim" onClick={onCancel}>Cancel</button>
               </div>

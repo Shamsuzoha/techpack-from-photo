@@ -30,7 +30,8 @@ export async function reader(env: Record<string, string | undefined> = process.e
   const choice = (env.TECHPACK_MODEL || 'opus').trim();
   const known = choice in MODELS ? MODELS[choice as keyof typeof MODELS] : null;
   const effort = EFFORTS.find((e) => e === env.TECHPACK_EFFORT) ?? 'medium';
-  const options = { timeout: 70_000, maxRetries: 1 };
+  // The model thinks first and nothing arrives until the whole answer is ready, so one reading can take over a minute.
+  const options = { timeout: 120_000, maxRetries: 1 };
   if (env.ANTHROPIC_API_KEY || env.ANTHROPIC_AUTH_TOKEN || env.ANTHROPIC_PROFILE || env.TECHPACK_AI === 'anthropic') {
     // Without a key here, the SDK looks for credentials itself when the first request is made.
     const client = env.ANTHROPIC_API_KEY ? new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, ...options }) : new Anthropic(options);
@@ -57,7 +58,7 @@ export async function readPhoto({ client, via, model, fallbacks, effort }: Reade
   const common = {
     ...routing,
     model,
-    max_tokens: 6000,
+    max_tokens: 10_000, // room for the thinking as well as the answer; only what is used is paid for
     system: SYSTEM,
     messages: [{
       role: 'user' as const,
