@@ -1,0 +1,18 @@
+{
+  "checked": "2027-01-01",
+  "products": {
+    "cotton-tee":      { "name": "T-shirt, mostly cotton", "hs": "6109.10", "us": 16.5 },
+    "synthetic-tee":   { "name": "T-shirt, mostly polyester", "hs": "6109.90", "us": 32 },
+    "cotton-hoodie":   { "name": "Hoodie or sweatshirt, mostly cotton", "hs": "6110.20", "us": 16.5 },
+    "synthetic-hoodie":{ "name": "Hoodie or sweatshirt, half polyester or more", "hs": "6110.30", "us": 32 },
+    "cotton-polo":     { "name": "Polo shirt (men's), mostly cotton", "hs": "6105.10", "us": 19.7 }
+  },
+  "us": { "extra": 10, "mpf": 0.3464, "mpfMin": 34.58, "mpfMax": 670.86, "hmf": 0.125 },
+  "uk": { "normal": 12, "preference": 0, "vat": 20 },
+  "eu": {
+    "normal": 12, "preference": 0,
+    "vat": { "Austria": 20, "Belgium": 21, "Bulgaria": 20, "Croatia": 25, "Cyprus": 19, "Czechia": 21, "Denmark": 25, "Estonia": 24, "Finland": 25.5, "France": 20, "Germany": 19, "Greece": 24, "Hungary": 27, "Ireland": 23, "Italy": 22, "Latvia": 21, "Lithuania": 21, "Luxembourg": 17, "Malta": 18, "Netherlands": 21, "Poland": 23, "Portugal": 23, "Romania": 21, "Slovakia": 23, "Slovenia": 22, "Spain": 21, "Sweden": 25 }
+  },
+  "ca": { "normal": 18, "preference": 0, "gst": 5 },
+  "au": { "normal": 5, "preference": 0, "gst": 10 }
+}
