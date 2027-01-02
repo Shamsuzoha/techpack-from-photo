@@ -2,20 +2,24 @@ import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { Mark } from '@/components/Mark';
-import { CB, REPO_URL, SITE_NAME, SITE_URL, cb } from '@/lib/site';
+import { CB, REPO_URL, SITE_NAME, SITE_URL, aiEnabled, cb } from '@/lib/site';
 import { body, head, mono } from './fonts';
 import './globals.css';
 
-const description = 'Upload a photo of a garment and get a first-draft tech pack to correct: front and back drawing, size chart, materials list and a landed cost estimate. Free, no sign-up.';
+const ai = aiEnabled();
+const description = ai
+  ? 'Upload a photo of a garment and get a first-draft tech pack to correct: front and back drawing, size chart, materials list and a landed cost estimate. Free, no sign-up.'
+  : 'Pick a garment, add a photo to work from and get a tech pack to edit: front and back drawing, size chart, materials list and a landed cost estimate. Free, no sign-up.';
+const shared = ai ? 'Turn a photo of a garment into a tech pack' : 'Make a tech pack for your garment';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: 'Tech pack from a photo: free garment tech pack maker', template: `%s | ${SITE_NAME}` },
+  title: { default: ai ? 'Tech pack from a photo: free garment tech pack maker' : 'Free tech pack maker: drawing, size chart and landed cost', template: `%s | ${SITE_NAME}` },
   description,
   applicationName: SITE_NAME,
   alternates: { canonical: '/' },
-  openGraph: { type: 'website', siteName: SITE_NAME, title: 'Turn a photo of a garment into a tech pack', description, url: '/', locale: 'en_GB' },
-  twitter: { card: 'summary_large_image', title: 'Turn a photo of a garment into a tech pack', description },
+  openGraph: { type: 'website', siteName: SITE_NAME, title: shared, description, url: '/', locale: 'en_GB' },
+  twitter: { card: 'summary_large_image', title: shared, description },
   formatDetection: { telephone: false },
 };
 

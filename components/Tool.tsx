@@ -17,6 +17,7 @@ export function Tool({ rates, ai, quoteLinks, children }: { rates: Rates; ai: bo
   const [pack, setPack] = useState<TechPack | null>(null);
   const [photo, setPhoto] = useState<string | null>(null);
   const [reading, setReading] = useState<string | null>(null);
+  const [attached, setAttached] = useState<string | null>(null); // a photo kept for reference, when nothing reads it
   const [error, setError] = useState<string | null>(null);
   const [restored, setRestored] = useState(false);
   const request = useRef<AbortController | null>(null);
@@ -47,6 +48,7 @@ export function Tool({ rates, ai, quoteLinks, children }: { rates: Rates; ai: bo
   const open = useCallback((next: TechPack, picture: string | null) => {
     setPack(next);
     setPhoto(picture);
+    setAttached(null);
     setError(null);
     requestAnimationFrame(() => { window.scrollTo({ top: 0 }); top.current?.focus({ preventScroll: true }); });
   }, []);
@@ -62,6 +64,12 @@ export function Tool({ rates, ai, quoteLinks, children }: { rates: Rates; ai: bo
     } catch (e) {
       busy.current = false;
       setError(e instanceof PhotoError ? e.message : 'We couldn’t open that picture. Try a JPG or PNG.');
+      return;
+    }
+    if (!ai) {
+      // No reader here: the photo stays in this browser, as a reference beside the drawing.
+      busy.current = false;
+      setAttached(prepared.preview);
       return;
     }
     const controller = new AbortController();
@@ -89,7 +97,7 @@ export function Tool({ rates, ai, quoteLinks, children }: { rates: Rates; ai: bo
       busy.current = false;
       setReading(null);
     }
-  }, [open]);
+  }, [ai, open]);
 
   const cancel = useCallback(() => request.current?.abort('cancel'), []);
   const reset = useCallback(() => {
@@ -106,7 +114,7 @@ export function Tool({ rates, ai, quoteLinks, children }: { rates: Rates; ai: bo
   }
   return (
     <>
-      <Start ai={ai} reading={reading} error={error} onFile={readFile} onCancel={cancel} onExample={() => open(examplePack(), null)} onBlank={(kind: Kind) => open(blankPack(kind), null)} />
+      <Start ai={ai} reading={reading} attached={attached} onDetach={() => setAttached(null)} error={error} onFile={readFile} onCancel={cancel} onExample={() => open(examplePack(), null)} onBlank={(kind: Kind) => open(blankPack(kind), attached)} />
       {children}
     </>
   );

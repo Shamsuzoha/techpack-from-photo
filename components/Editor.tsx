@@ -71,7 +71,7 @@ export function Editor({ pack, photo, rates, quoteLinks, update, onReset, topRef
               </div>
               <p className="lede">{pack.style.garment}</p>
               <div className="notice">
-                <p><strong>{pack.source === 'photo' ? 'An AI model read this from your photo, and it can be wrong.' : pack.source === 'example' ? 'This example shows what a photo turns into.' : 'This is a starting point with the usual parts filled in.'}</strong> Check every line before it goes to a factory. Everything here can be changed, and it saves in this browser as you go.</p>
+                <p><strong>{pack.source === 'photo' ? 'An AI model read this from your photo, and it can be wrong.' : pack.source === 'example' ? 'This example shows a tech pack with every part filled in.' : 'This is a starting point with the usual parts filled in.'}</strong> Check every line before it goes to a factory. Everything here can be changed, and it saves in this browser as you go.</p>
                 {open.length ? (
                   <>
                     <ul>{open.slice(0, 3).map((c) => <li key={c.id}>{c.text}</li>)}</ul>

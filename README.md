@@ -1,12 +1,12 @@
 # Tech pack from a photo
 
-Upload a photo of a garment and get the first draft of a tech pack: the document a clothing brand sends to a factory so the factory can quote for the garment and make it.
+Pick a garment, or let Claude read a photo of one, and get the first draft of a tech pack: the document a clothing brand sends to a factory so the factory can quote for the garment and make it.
 
 The draft has a front and back drawing, a size chart, a materials list, the artwork, sewing notes, labels and packing, and a landed cost estimate. Every line can be changed. The result downloads as a spreadsheet or a PDF.
 
-**Live:** https://techpack-from-photo.vercel.app. The photo reader there is switched off until the hosting account's AI credit is set up. Everything else works: start from a garment type, or open the finished example.
+**Live:** https://techpack-from-photo.vercel.app. It runs without the AI photo reader, so it costs nothing to keep online: you pick the garment type yourself, and a photo you add stays in your browser as a reference beside the drawing. The reader is in the code and is made for your own Anthropic or Vercel AI account, see [Run it](#run-it). It has been tested with stand-in answers, not yet with real photos.
 
-![The start page: add a photo of the garment](docs/start.png)
+![The start page](docs/start.png)
 
 ## What you get
 
@@ -31,7 +31,7 @@ The tool is built around being honest about this.
 - **Other people's logos are left out.** The reader describes them as third-party artwork and reminds you to use your own.
 - **People are not described.** If someone is wearing the garment, the reader uses them only to judge fit and scale.
 
-## How it works
+## How it works, with the photo reader on
 
 1. The browser makes the photo smaller and saves it again as a JPEG, which also drops the hidden data a camera adds, such as the location.
 2. `POST /api/analyze` checks that the upload is a real JPEG of a sane size, applies the limits, and sends it to Claude with a fixed set of instructions. The answer has to fit a schema (structured outputs), and it is trimmed and clamped before anything is built from it.
@@ -61,7 +61,7 @@ The photo reader needs one of these in `.env.local`:
 ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
 ```
 
-Without any of them the page still works: you start from a garment type instead of a photo.
+Without any of them the page still works: you start from a garment type, and a photo you add is never uploaded.
 
 ### Settings
 
@@ -112,12 +112,12 @@ The tests cover the cost sums, the size charts, the drawings (every garment with
 
 ## Privacy
 
-Photos are not stored. The server passes each one to the model and forgets it, and logs only that a reading happened, how long it took and whether it worked. There are no cookies, no analytics and no tracking. The full text is on the site's privacy page.
+With the photo reader off, photos are never uploaded. With it on, they are not stored: the server passes each one to the model and forgets it, and logs only that a reading happened, how long it took and whether it worked. There are no cookies, no analytics and no tracking. The full text is on the site's privacy page.
 
 ## Credits
 
 - Made for [Clothing Bangladesh](https://clothingbangladesh.com). The duty rates are read once a day from its [landed cost calculator](https://clothingbangladesh.com/landed-cost-calculator/), with a copy in `data/rates.json` as a fallback, and the spreadsheet follows its [tech pack template](https://clothingbangladesh.com/guides/tech-pack-template/).
-- Photos are read by Anthropic's Claude.
+- The optional photo reader uses Anthropic's Claude.
 - Fonts: Big Shoulders and IBM Plex, under the SIL Open Font License. See [app/fonts](app/fonts/README.md).
 
 The cost estimate is a guide, not customs advice. A customs broker confirms the final figures.
